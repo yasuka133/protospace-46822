@@ -1,0 +1,66 @@
+<header class="header">
+  <div class="inner">
+    <div class="nav">
+      <div class="nav__left">
+        <%= link_to root_path do %>
+          <%= image_tag "logo.png", class: "logo__img", alt: "プロトスペースのロゴ" %>
+        <% end %>
+      </div>
+
+      <div class="nav__right">
+        <% if user_signed_in? %>
+         <div class="greeting">
+         こんにちは、
+         <%= link_to "#{current_user.name}さん", root_path, class: :greeting__link%>
+        </div>
+        <%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav__btn" %>
+        <%= link_to "New Proto", new_prototype_path, class: "nav__btn" %>
+        
+        <% else %>
+        <%= link_to "ログイン", new_user_session_path, class: "nav__btn" %>
+        <%= link_to "新規登録", new_user_registration_path, class: "nav__btn" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="main">
+  <div class="inner">
+    <% if user_signed_in? %>
+         <div class="greeting">
+         こんにちは、
+         <%= link_to "#{current_user.name}さん", user_path(current_user), class: :greeting__link%>
+        </div>
+    <%end%>
+    <%# // ログインしているときは上記を表示する %>
+    <div class="card__wrapper">
+      <%# 投稿機能実装後、部分テンプレートでプロトタイプ投稿一覧を表示する %>
+       <% @prototypes.each do |prototype| %>
+        <div class="card">
+          <%# 投稿画像を表示（Active Storage） %>
+          <%= link_to image_tag(prototype.image, class: :card__img), prototype_path(prototype) %>
+          
+          <div class="card__body">
+            <%# タイトルを表示 %>
+            <%= link_to prototype.title, prototype_path(prototype), class: :card__title %>
+
+            <%# キャッチコピーを表示 %>
+            <p class="card__summary">
+              <%= prototype.catch_copy %>
+            </p>
+            
+            <%# 投稿者名を表示（アソシエーション user.name を利用） %>
+            <%= link_to "by #{prototype.user.name}", prototype.user , class: :card__user %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</main>
+
+
+<footer class="footer">
+  <p class="copyright">Copyright © PROTO SPACE All rights reserved.</p>
+</footer>
+
