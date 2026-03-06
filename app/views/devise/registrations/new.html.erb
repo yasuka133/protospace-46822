@@ -1,61 +1,50 @@
 <div class="main">
   <div class="inner">
-   <div class="form__wrapper">
+    <div class="form__wrapper">
+      <h2 class="page-heading">ユーザー新規登録</h2>
 
-<h2 class="page-heading">新規プロトタイプ投稿</h2>
+        <%# modelは resource、urlは user_registration_path に修正 %>
+        <%= form_with model: resource, url: user_registration_path, local: true do |f| %>
 
-<%= form_with model: @user, url: user_registration_path, local: true do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
+        <div class="field">
+          <%= f.label :email, "メールアドレス" %><br />
+          <%= f.email_field :email, id:"user_email", autofocus: true, autocomplete: "email" %>
+        </div>
 
-  <div class="field">
-    <div class="field__label">
-      <%= f.label :メールアドレス %>
+        <div class="field">
+          <%= f.label :password, "パスワード（6文字以上）" %><br />
+          <%= f.password_field :password, id:"user_password", autocomplete: "new-password" %>
+        </div>
+
+        <div class="field">
+          <%= f.label :password_confirmation, "パスワード再入力" %><br />
+          <%= f.password_field :password_confirmation, id:"user_password_confirmation", autocomplete: "new-password" %>
+        </div>
+
+        <div class="field">
+          <%= f.label :name, "ユーザー名" %><br />
+          <%= f.text_field :name, id:"user_name" %>
+        </div>
+
+        <div class="field">
+          <%= f.label :profile, "プロフィール" %><br />
+          <%= f.text_area :profile, class: :form__text, id:"user_profile" %>
+        </div>
+
+        <div class="field">
+          <%= f.label :occupation, "所属" %><br />
+          <%= f.text_area :occupation, class: :form__text, id:"user_occupation" %>
+        </div>
+
+        <div class="field">
+          <%= f.label :position, "役職" %><br />
+          <%= f.text_area :position, class: :form__text, id:"user_position" %>
+        </div>
+
+        <div class="actions">
+          <%= f.submit "新規登録", class: :form__btn  %>
+        </div>
+      <% end %>
     </div>
-    <p><%= f.email_field :email, autofocus: true, autocomplete: "email" %></p>
   </div>
-
-  <div class="field">
-    <div class="field__label">
-    <%= f.label :パスワード（６文字以上） %>
-    </div>
-    <% if @minimum_password_length %>
-      <p><em>(<%= @minimum_password_length %> characters minimum)</em></p>
-    <% end %>
-    <p><%= f.password_field :password, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <div class="field__label"><%= f.label :パスワード再入力 %></div>
-    <p><%= f.password_field :password_confirmation, autocomplete: "new-password" %></p>
-  </div>
-
-  <div class="field">
-    <div class="field__label"><%= f.label :ユーザー名 %></div>
-    <p><%= f.text_field :name, autocomplete: "name" %></p>
-  </div>
-
-  <div class="field">
-    <div class="field__label"><%= f.label :プロフィール %></div>
-    <p><%= f.text_area :profile, autocomplete: "profile" %></p>
-  </div>
-
-  <div class="field">
-    <div class="field__label"><%= f.label :所属 %></div>
-    <p><%= f.text_area :occupation, autocomplete: "occupation" %></p>
-  </div>
-
-  <div class="field">
-    <div class="field__label"><%= f.label :役職 %></div>
-    <p><%= f.text_area :position, autocomplete: "position" %></p>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "新規登録", class: "form__btn" %>
-  </div>
-<% end %>
-
-<%= render "devise/shared/links" %>
-
-</div>
-</div>
 </div>

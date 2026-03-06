@@ -1,30 +1,3 @@
-<header class="header">
-  <div class="inner">
-    <div class="nav">
-      <div class="nav__left">
-        <%= link_to root_path do %>
-          <%= image_tag "logo.png", class: "logo__img", alt: "プロトスペースのロゴ" %>
-        <% end %>
-      </div>
-
-      <div class="nav__right">
-        <% if user_signed_in? %>
-         <div class="greeting">
-         こんにちは、
-         <%= link_to "#{current_user.name}さん", root_path, class: :greeting__link%>
-        </div>
-        <%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete }, class: "nav__btn" %>
-        <%= link_to "New Proto", new_prototype_path, class: "nav__btn" %>
-        
-        <% else %>
-        <%= link_to "ログイン", new_user_session_path, class: "nav__btn" %>
-        <%= link_to "新規登録", new_user_registration_path, class: "nav__btn" %>
-        <% end %>
-      </div>
-    </div>
-  </div>
-</header>
-
 <main class="main">
   <div class="inner">
     <% if user_signed_in? %>
@@ -51,16 +24,11 @@
             </p>
             
             <%# 投稿者名を表示（アソシエーション user.name を利用） %>
-            <%= link_to "by #{prototype.user.name}", prototype.user , class: :card__user %>
+            <%= link_to "by #{prototype.user.name}", user_path(prototype.user) , class: :card__user %>
           </div>
         </div>
       <% end %>
     </div>
   </div>
 </main>
-
-
-<footer class="footer">
-  <p class="copyright">Copyright © PROTO SPACE All rights reserved.</p>
-</footer>
 
