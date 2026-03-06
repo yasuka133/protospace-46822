@@ -50,6 +50,16 @@ test:
 #
 production:
   <<: *default
+  adapter: postgresql    
+  encoding: unicode      
   database: protospace_46822_production
   username: protospace_46822
   password: <%= ENV["PROTOSPACE_46822_DATABASE_PASSWORD"] %>
+  url: <%= ENV['DATABASE_URL'] %>
+
+
+
+  #database: protospace_46822_production
+  #username: protospace_46822
+  #password: <%= ENV["PROTOSPACE_46822_DATABASE_PASSWORD"] %>
+  #url: <%= ENV['DATABASE_URL'] %>
